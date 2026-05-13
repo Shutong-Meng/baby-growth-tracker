@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF8C9A;
+  --color-primary-light: #FFB4BC;
+  --color-primary-dark: #E86B7A;
+  --color-secondary: #7EC8E3;
+  --color-accent: #FFD93D;
+  --color-success: #6BCB77;
+  --color-bg: #FFF9F5;
+  --color-text: #3D3D3D;
+  --color-text-light: #8E8E8E;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.page-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--color-bg);
+  position: relative;
+}
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border-top: 1px solid #F0F0F0;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  transition: all 0.2s;
+  cursor: pointer;
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.tab-item.active {
+  color: var(--color-primary);
+  background: #FFF0F2;
+}
+
+.tab-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(232,107,122,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(232,107,122,0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-pink {
+  background: #FFF0F2;
+  color: var(--color-primary);
+}
+
+.badge-blue {
+  background: #E8F6FC;
+  color: var(--color-secondary);
+}
+
+.badge-yellow {
+  background: #FFFBE6;
+  color: #D4A800;
+}
+
+.badge-green {
+  background: #E8F9EB;
+  color: var(--color-success);
+}
